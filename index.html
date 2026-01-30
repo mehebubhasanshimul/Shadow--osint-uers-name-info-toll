@@ -8,12 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin:0; padding:0; box-sizing:border-box; }
     body {
       font-family: 'Roboto Mono', monospace;
       background: #0a001f;
@@ -22,8 +17,6 @@
       overflow-x: hidden;
       position: relative;
     }
-
-    /* Animated Cyber Background */
     body::before {
       content: '';
       position: fixed;
@@ -33,14 +26,11 @@
       animation: gradientShift 18s ease infinite;
       z-index: -2;
     }
-
     @keyframes gradientShift {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
-
-    /* Neon Glow Overlay */
     body::after {
       content: '';
       position: fixed;
@@ -51,75 +41,57 @@
       z-index: -1;
       animation: pulseGlow 8s ease-in-out infinite alternate;
     }
-
     @keyframes pulseGlow {
       0% { opacity: 0.6; }
       100% { opacity: 1; }
     }
-
     .container {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 2rem 1.5rem;
+      padding: clamp(1rem, 4vw, 2.5rem) 1rem;
       position: relative;
       z-index: 1;
     }
-
-    header {
-      text-align: center;
-      margin-bottom: 3.5rem;
-    }
-
+    header { text-align: center; margin-bottom: clamp(2rem, 6vw, 4rem); }
     .glitch {
       font-family: 'Orbitron', sans-serif;
-      font-size: 4.2rem;
+      font-size: clamp(2.5rem, 8vw, 5rem);
       font-weight: 900;
       color: #00ffea;
       text-shadow: 0 0 10px #00ffea88, 0 0 30px #00ffea44, 0 0 60px #7c00ff33;
       letter-spacing: 4px;
       animation: glitchAnim 4s infinite linear alternate-reverse;
     }
-
     @keyframes glitchAnim {
       0% { text-shadow: 2px 0 #ff00ea, -2px 0 #00ffea; }
       10% { text-shadow: -2px 0 #ff00ea, 2px 0 #00ffea; }
       20% { text-shadow: 0 0 #ff00ea; }
       100% { text-shadow: 0 0 20px #00ffea88; }
     }
-
-    header p {
-      font-size: 1.4rem;
-      color: #a5a5ff;
-      margin: 0.8rem 0 1.5rem;
-      opacity: 0.9;
-    }
-
+    header p { font-size: clamp(1rem, 4vw, 1.4rem); color: #a5a5ff; margin: 0.8rem 0 1.5rem; opacity: 0.9; }
     .warning {
       background: rgba(255, 87, 34, 0.12);
       border: 1px solid #ff572288;
       color: #ffab91;
-      padding: 1rem;
+      padding: clamp(0.8rem, 3vw, 1.2rem);
       border-radius: 12px;
-      font-size: 1.1rem;
-      max-width: 700px;
+      font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+      max-width: 800px;
       margin: 0 auto 2.5rem;
       backdrop-filter: blur(8px);
     }
-
     .input-area {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 1rem;
-      justify-content: center;
+      align-items: center;
       margin-bottom: 3rem;
     }
-
     #query {
-      flex: 1;
-      min-width: 320px;
-      max-width: 600px;
-      padding: 1.2rem 1.8rem;
-      font-size: 1.3rem;
+      width: 100%;
+      max-width: 700px;
+      padding: clamp(1rem, 4vw, 1.4rem) 1.8rem;
+      font-size: clamp(1.1rem, 4.5vw, 1.3rem);
       background: rgba(20, 20, 60, 0.5);
       border: 2px solid #444488;
       border-radius: 60px;
@@ -128,16 +100,14 @@
       transition: all 0.4s;
       backdrop-filter: blur(10px);
     }
-
     #query:focus {
       border-color: #00ffea;
       box-shadow: 0 0 25px rgba(0, 255, 234, 0.35);
       background: rgba(20, 20, 60, 0.7);
     }
-
     #checkBtn {
-      padding: 1.2rem 3.5rem;
-      font-size: 1.3rem;
+      padding: clamp(1rem, 4vw, 1.3rem) clamp(2rem, 8vw, 4rem);
+      font-size: clamp(1.1rem, 4.5vw, 1.3rem);
       font-weight: 700;
       background: linear-gradient(90deg, #00d4ff, #7c00ff, #ff00ea);
       background-size: 200% 100%;
@@ -147,26 +117,20 @@
       cursor: pointer;
       transition: all 0.4s;
       animation: btnGradient 5s linear infinite;
+      min-width: 200px;
+      min-height: 52px;
     }
-
     @keyframes btnGradient {
       0% { background-position: 0% 50%; }
       100% { background-position: 200% 50%; }
     }
-
     #checkBtn:hover {
       transform: translateY(-4px) scale(1.05);
       box-shadow: 0 15px 35px rgba(124, 0, 255, 0.5);
     }
-
-    #loading {
-      text-align: center;
-      margin: 5rem 0;
-    }
-
+    #loading { text-align: center; margin: 5rem 0; }
     .spinner {
-      width: 70px;
-      height: 70px;
+      width: 70px; height: 70px;
       border: 8px solid #222244;
       border-top: 8px solid #00ffea;
       border-radius: 50%;
@@ -174,32 +138,22 @@
       margin: 0 auto 1.5rem;
       box-shadow: 0 0 20px #00ffea66;
     }
-
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    .results {
-      margin-top: 2rem;
-    }
-
-    .section {
-      margin-bottom: 4rem;
-    }
-
+    .results { margin-top: 2rem; }
+    .section { margin-bottom: 4rem; }
     .section h2 {
       color: #00ffea;
       font-family: 'Orbitron', sans-serif;
-      font-size: 2.2rem;
+      font-size: clamp(1.6rem, 6vw, 2.4rem);
       margin-bottom: 1.8rem;
       text-align: center;
       text-shadow: 0 0 15px #00ffea55;
     }
-
     .card-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 1.5rem;
     }
-
     .card {
       background: rgba(30, 30, 70, 0.35);
       border: 1px solid rgba(0, 255, 234, 0.18);
@@ -210,58 +164,31 @@
       position: relative;
       overflow: hidden;
     }
-
-    .card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, transparent, rgba(0, 255, 234, 0.08), transparent);
-      opacity: 0;
-      transition: opacity 0.5s;
-    }
-
-    .card:hover::before { opacity: 1; }
-
     .card:hover {
       transform: translateY(-8px);
       border-color: #00ffea;
       box-shadow: 0 20px 40px rgba(0, 255, 234, 0.25);
     }
-
-    .card h3 {
-      font-size: 1.4rem;
-      margin-bottom: 0.8rem;
-      color: #d0d0ff;
-    }
-
+    .card h3 { font-size: clamp(1.1rem, 4vw, 1.4rem); margin-bottom: 0.8rem; color: #d0d0ff; }
     .card a {
       color: #00d4ff;
       text-decoration: none;
-      font-size: 1.05rem;
+      font-size: clamp(0.95rem, 3.5vw, 1.05rem);
       word-break: break-all;
       transition: color 0.3s;
+      display: block;
     }
-
-    .card a:hover {
-      color: #00ffea;
-      text-decoration: underline;
-    }
-
-    .info {
-      text-align: center;
-      color: #ffab91;
-      font-size: 1.15rem;
-      margin: 2rem 0;
-      opacity: 0.9;
-    }
-
+    .card a:hover { color: #00ffea; text-decoration: underline; }
+    .info { text-align: center; color: #ffab91; font-size: clamp(1rem, 4vw, 1.15rem); margin: 2rem 0; opacity: 0.9; }
     .hidden { display: none !important; }
-
-    footer {
-      text-align: center;
-      margin: 5rem 0 2rem;
-      color: #777799;
-      font-size: 0.95rem;
+    footer { text-align: center; margin: 5rem 0 2rem; color: #777799; font-size: clamp(0.85rem, 3vw, 0.95rem); }
+    @media (min-width: 640px) {
+      .input-area { flex-direction: row; justify-content: center; }
+      #query { max-width: 500px; }
+    }
+    @media (min-width: 1024px) {
+      .container { padding: 3rem 2rem; }
+      .card-grid { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
     }
   </style>
 </head>
@@ -295,118 +222,152 @@
   </div>
 
   <script>
-    const WMN_DATA_URL = "https://raw.githubusercontent.com/WebBreacher/WhatsMyName/main/wmn-data.json";
-    let sites = [];
+    // ────────────────────────────────────────────────
+    // CONFIG
+    // ────────────────────────────────────────────────
+    const CONFIG = {
+      WMN_DATA_URL: "https://raw.githubusercontent.com/WebBreacher/WhatsMyName/main/wmn-data.json",
+      MAX_USERNAME_RESULTS: 300,
+    };
 
-    async function loadWhatsMyNameData() {
-      try {
-        const res = await fetch(WMN_DATA_URL);
-        const data = await res.json();
-        sites = data.sites || [];
-      } catch (err) {
-        console.error("Data load error:", err);
+    // ────────────────────────────────────────────────
+    // UTILITIES
+    // ────────────────────────────────────────────────
+    const Utils = {
+      detectType(value) {
+        const cleaned = value.trim().toLowerCase();
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)) return 'email';
+        if (/^\+?\d{8,15}$/.test(cleaned.replace(/\s/g, ''))) return 'phone';
+        return 'username';
+      },
+      encode(val) { return encodeURIComponent(val); },
+      createCardHTML(title, url) {
+        return `
+          <div class="card">
+            <h3>${title}</h3>
+            <a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>
+          </div>
+        `;
       }
-    }
+    };
 
-    function showLoading(show) {
-      document.getElementById("loading").classList.toggle("hidden", !show);
-      document.getElementById("results").classList.toggle("hidden", show);
-    }
-
-    function createCard(title, link) {
-      const card = document.createElement("div");
-      card.className = "card";
-
-      const h3 = document.createElement("h3");
-      h3.textContent = title;
-
-      const a = document.createElement("a");
-      a.href = link;
-      a.target = "_blank";
-      a.textContent = link;
-
-      card.appendChild(h3);
-      card.appendChild(a);
-      return card;
-    }
-
-    async function checkQuery(query) {
-      if (!query.trim()) return alert("ডাটা ইনপুট করুন!");
-
-      const resultsDiv = document.getElementById("results");
-      resultsDiv.innerHTML = "";
-      showLoading(true);
-
-      const cleaned = query.trim().toLowerCase();
-      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned);
-      const isPhone = /^\+?\d{8,15}$/.test(cleaned.replace(/\s/g, ''));
-
-      let sectionTitle = "RECON RESULTS";
-      let content = "";
-
-      if (isEmail) {
-        sectionTitle = `EMAIL OSINT → ${cleaned}`;
-        content = `
-          <div class="card-grid">
-            ${createCard("Epieos Full Reverse Lookup", `https://epieos.com/?q=${encodeURIComponent(cleaned)}`).outerHTML}
-            ${createCard("Have I Been Pwned (Breach)", `https://haveibeenpwned.com/?email=${encodeURIComponent(cleaned)}`).outerHTML}
-            ${createCard("EmailRep Reputation Scan", `https://emailrep.io/${encodeURIComponent(cleaned)}`).outerHTML}
-            ${createCard("Hunter Domain Intel", `https://hunter.io/search?query=${encodeURIComponent(cleaned.split('@')[1])}`).outerHTML}
+    // ────────────────────────────────────────────────
+    // UI HELPERS
+    // ────────────────────────────────────────────────
+    const UI = {
+      showLoading(show) {
+        document.getElementById("loading").classList.toggle("hidden", !show);
+        document.getElementById("results").classList.toggle("hidden", show);
+      },
+      render(title, contentHTML) {
+        document.getElementById("results").innerHTML = `
+          <div class="section">
+            <h2>${title}</h2>
+            ${contentHTML}
           </div>
-          <p class="info">Epieos সবচেয়ে পাওয়ারফুল • সোশ্যাল + Google + LinkedIn লিঙ্কসহ</p>
         `;
-      } else if (isPhone) {
-        sectionTitle = `PHONE OSINT → ${cleaned}`;
-        content = `
-          <div class="card-grid">
-            ${createCard("Epieos Phone + Social", `https://epieos.com/?q=${encodeURIComponent(cleaned)}`).outerHTML}
-            ${createCard("Truecaller Web Lookup", `https://www.truecaller.com/search/${encodeURIComponent(cleaned)}`).outerHTML}
-            ${createCard("Numverify Carrier Info", `https://numverify.com/?number=${encodeURIComponent(cleaned)}`).outerHTML}
-          </div>
-          <p class="info">লিঙ্কগুলোতে ক্লিক করে ম্যানুয়াল চেক করুন</p>
-        `;
-      } else {
-        sectionTitle = `USERNAME OSINT → ${cleaned}`;
-        if (sites.length === 0) await loadWhatsMyNameData();
+      },
+      info(msg) { return `<p class="info">${msg}</p>`; }
+    };
 
-        const grid = document.createElement("div");
-        grid.className = "card-grid";
+    // ────────────────────────────────────────────────
+    // PROVIDERS
+    // ────────────────────────────────────────────────
+    const Providers = {
+      async username(query, sites) {
+        const items = [];
         let count = 0;
-
         for (const site of sites) {
-          if (!site.urlMain) continue;
-          const url = site.urlMain.replace("{account}", cleaned);
-          grid.innerHTML += createCard(site.name || "Platform", url).outerHTML;
+          if (!site.urlMain || count >= CONFIG.MAX_USERNAME_RESULTS) continue;
+          const url = site.urlMain.replace("{account}", query);
+          items.push(Utils.createCardHTML(site.name || "Platform", url));
           count++;
         }
-
-        content = `
-          ${grid.outerHTML}
-          <p class="info">সম্ভাব্য ${count} টি প্রোফাইল লিঙ্ক • ক্লিক করে ভেরিফাই করুন</p>
+        const html = `
+          <div class="card-grid">${items.join('')}</div>
+          ${UI.info(`সম্ভাব্য ${count} টি প্রোফাইল • নতুন ট্যাবে খুলবে`)}
         `;
+        UI.render(`USERNAME OSINT → ${query}`, html);
+      },
+
+      phone(query) {
+        const links = [
+          { t: "Epieos Phone + Social", u: `https://epieos.com/?q=${Utils.encode(query)}` },
+          { t: "Truecaller Web Lookup", u: `https://www.truecaller.com/search/${Utils.encode(query)}` },
+          { t: "Numverify Carrier Info", u: `https://numverify.com/?number=${Utils.encode(query)}` },
+        ];
+        const html = `
+          <div class="card-grid">${links.map(l => Utils.createCardHTML(l.t, l.u)).join('')}</div>
+          ${UI.info("ক্লিক করলে নতুন ট্যাবে রিডিরেক্ট হবে")}
+        `;
+        UI.render(`PHONE OSINT → ${query}`, html);
+      },
+
+      email(query) {
+        const links = [
+          { t: "Epieos Full Reverse Lookup", u: `https://epieos.com/?q=${Utils.encode(query)}` },
+          { t: "Have I Been Pwned (Breach)", u: `https://haveibeenpwned.com/?email=${Utils.encode(query)}` },
+          { t: "EmailRep Reputation Scan", u: `https://emailrep.io/${Utils.encode(query)}` },
+          { t: "Hunter Domain Intel", u: `https://hunter.io/search?query=${Utils.encode(query.split('@')[1] || '')}` },
+        ];
+        const html = `
+          <div class="card-grid">${links.map(l => Utils.createCardHTML(l.t, l.u)).join('')}</div>
+          ${UI.info("Epieos সবচেয়ে শক্তিশালী • ক্লিক করে নতুন ট্যাবে যান")}
+        `;
+        UI.render(`EMAIL OSINT → ${query}`, html);
       }
+    };
 
-      resultsDiv.innerHTML = `
-        <div class="section">
-          <h2>${sectionTitle}</h2>
-          ${content}
-        </div>
-      `;
+    // ────────────────────────────────────────────────
+    // CORE LOGIC
+    // ────────────────────────────────────────────────
+    let wmnSites = [];
 
-      showLoading(false);
+    async function loadData() {
+      try {
+        const res = await fetch(CONFIG.WMN_DATA_URL);
+        const data = await res.json();
+        wmnSites = data.sites || [];
+      } catch (err) {
+        console.error("WMN লোড ফেল:", err);
+      }
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      loadWhatsMyNameData();
+    async function performScan(rawInput) {
+      const input = rawInput.trim();
+      if (!input) return alert("ইনপুট দিন!");
 
-      document.getElementById("checkBtn").addEventListener("click", () => {
-        checkQuery(document.getElementById("query").value);
-      });
+      UI.showLoading(true);
 
-      document.getElementById("query").addEventListener("keypress", e => {
+      const type = Utils.detectType(input);
+
+      if (type === 'username') {
+        if (wmnSites.length === 0) await loadData();
+        await Providers.username(input, wmnSites);
+      } else if (type === 'phone') {
+        Providers.phone(input);
+      } else {
+        Providers.email(input);
+      }
+
+      UI.showLoading(false);
+    }
+
+    // ────────────────────────────────────────────────
+    // INIT & EVENTS
+    // ────────────────────────────────────────────────
+    function setup() {
+      loadData(); // background load
+
+      document.getElementById("checkBtn").onclick = () =>
+        performScan(document.getElementById("query").value);
+
+      document.getElementById("query").onkeypress = e => {
         if (e.key === "Enter") document.getElementById("checkBtn").click();
-      });
-    });
+      };
+    }
+
+    document.addEventListener("DOMContentLoaded", setup);
   </script>
 </body>
 </html>
